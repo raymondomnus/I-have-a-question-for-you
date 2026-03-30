@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+  body {
+    text-align: center;
+    font-family: 'Comic Sans MS', cursive;
+    background: #ffe6f0;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .container {
+    position: relative;
+    max-width: 400px;
+    margin: auto;
+  }
+
+  h1 {
+    color: #ff4d88;
+  }
+
+  img {
+    width: 180px;
+    margin-top: 20px;
+  }
+
+  .buttons {
+    margin-top: 30px;
+    position: relative;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+  }
+
+  button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 2cm;
+  }
+
+  #yesBtn {
+    background: #ff4d88;
+    color: white;
+    position: relative;
+    z-index: 2; /* Always clickable */
+  }
+
+  #noBtn {
+    background: #ccc;
+    position: absolute;
+    z-index: 1;
+    top: 60px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Do You LOVE ME TOO MICHAELA JANE MENDEZ? 💕</h1>
+
+  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+
+  <div class="buttons" id="buttonArea">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😢</button>
+  </div>
+
+</div>
+
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const music = document.getElementById("music");
+const buttonArea = document.getElementById("buttonArea");
+
+let yesScale = 1;
+let noScale = 1;
+
+// 😈 NO button hover
+noBtn.addEventListener("mouseover", () => {
+  const rect = buttonArea.getBoundingClientRect();
+
+  const maxX = rect.width - noBtn.offsetWidth;
+  const maxY = rect.height - noBtn.offsetHeight;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  // shrink NO
+  noScale -= 0.15;
+  if (noScale < 0.3) noScale = 0.3;
+
+  // grow YES
+  yesScale += 0.2;
+
+  gsap.to(noBtn, {
+    x: x,
+    y: y,
+    scale: noScale,
+    rotation: "+=360",
+    duration: 0.4
+  });
+
+  gsap.to(yesBtn, {
+    scale: yesScale,
+    duration: 0.3
+  });
+});
+
+// 💖 YES click
+yesBtn.addEventListener("click", () => {
+  music.play();
+
+  document.body.innerHTML = `
+    <h1>YAAAY MICHAELA 💘</h1>
+    <p>You just made me the happiest person 🥰</p>
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+  `;
+
+  confetti({
+    particleCount: 200,
+    spread: 120,
+    origin: { y: 0.6 }
+  });
+});
+</script>
+
+</body>
+</html>
